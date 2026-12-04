@@ -4,13 +4,27 @@
 
 ## 订阅地址
 
-> ⚠️ **当前仓库为私有**：`raw.githubusercontent.com` 与 `jsDelivr` 都需要鉴权，**私有仓的地址无法被播放器直接订阅**。要用下面三条地址，请先把本仓设为 public。
+> ⚠️ **当前仓库为私有**：`raw.githubusercontent.com` 与 `jsDelivr` 都需要鉴权，**私有仓的地址无法被播放器直接订阅**。要用下面地址，请先把本仓设为 public。
 
-| 渠道 | 地址 |
-| --- | --- |
-| jsDelivr | `https://cdn.jsdelivr.net/gh/co-drink/ppp_fanmingming@main/dist/tv.json` |
-| raw.githubusercontent | `https://raw.githubusercontent.com/co-drink/ppp_fanmingming/main/dist/tv.json` |
-| ghproxy 镜像 | `https://mirror.ghproxy.com/https://raw.githubusercontent.com/co-drink/ppp_fanmingming/main/dist/tv.json` |
+分发策略：**主地址是 jsDelivr，GitHub raw 只作镜像**。产物 `dist/tv.json` 顶层的 `mirrors` 字段登记 raw 镜像（绝对 https URL，同一份文档的等价内容，≤4 条）。
+
+**主地址（jsDelivr）—— `ppp://` 深链只使用主地址：**
+
+```
+https://cdn.jsdelivr.net/gh/co-drink/ppp_fanmingming@main/dist/tv.json
+```
+
+**镜像（raw，仅作回退）—— CDN 缓存未刷新或 jsDelivr 不可达时才用，`ppp://` 深链不使用；该地址即 `mirrors` 字段登记的那一条：**
+
+```
+https://raw.githubusercontent.com/co-drink/ppp_fanmingming/main/dist/tv.json
+```
+
+备用镜像（ghproxy，手动回退用，不进 `mirrors` 字段）：
+
+```
+https://mirror.ghproxy.com/https://raw.githubusercontent.com/co-drink/ppp_fanmingming/main/dist/tv.json
+```
 
 代码仓：`git@github-timi:co-drink/ppp_fanmingming.git`（SSH，必须写显式 owner 路径）。
 
@@ -41,6 +55,7 @@
 
 数据结构要点：
 
+- `mirrors`：镜像地址数组（本份 1 条 raw），由 `src/emit-ppp.mjs` 的 `MIRRORS` 常量写入，主地址是 jsDelivr、不写进产物。
 - `categories`：按 `group-title` 首次出现顺序去重（`央视频道` / `卫视频道` / `浙江频道` / `内蒙频道`）。
 - `items[].id`：`tvg-name`（无则频道名）小写化、只保留 Unicode 字母与数字（中文属于字母，必须保留，否则纯中文频道名会得到空 id），全局唯一；冲突追加 `-2`。本份数据里 `CCTV5` 出现两次，故有 `cctv5` 与 `cctv5-2`。
 - `items[].type` 固定 `channel`；`cover` 只保留 **https** 的 `tvg-logo`（http logo 直接丢弃，本批数据恰好没有）。
@@ -100,4 +115,4 @@ Schema 漂移检查的上游来源优先级：`PPP_SCHEMA_UPSTREAM`（路径或 
 - 主：`https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u`
 - 镜像1：`https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u`
 - 镜像2：`https://mirror.ghproxy.com/https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u`
-- 契约：`cloud-cottage/ppp` 的 `docs/schemas/ppp-static.schema.json`（本仓 `schemas/` 为拷贝副本）
+- 契约：`cloud-cottage/ppp` 的 `docs/schemas/ppp-static.schema.json`（本仓 `schemas/` 为拷贝副本；副本已按主仓正在添加的约束先加上 `mirrors`（`maxItems: 4`、只允许 `https://`），待主仓 schema 合入后 `npm run drift` 即恢复一致）

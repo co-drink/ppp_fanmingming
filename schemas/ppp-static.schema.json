@@ -31,6 +31,15 @@
     "generatedAt": {
       "type": "string",
       "format": "date-time"
+    },
+    "mirrors": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "pattern": "^https://",
+        "description": "同一份文档的等价镜像地址（绝对 https URL）；主地址为 jsDelivr，镜像仅作回退"
+      }
     }
   },
   "additionalProperties": false,

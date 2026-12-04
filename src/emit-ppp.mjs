@@ -8,6 +8,11 @@
 export const PPP_VERSION = '0.2';
 export const PEER_ID = 'fanmingming-iptv';
 export const PEER_NAME = 'fanmingming 直播源（IPv6）';
+/**
+ * 分发镜像：主地址是 jsDelivr（清单/深链只用主地址），raw 仅作回退。
+ * 同一份文档的等价内容；绝对 https URL，≤4 条（PPP schema 约束）。
+ */
+export const MIRRORS = ['https://raw.githubusercontent.com/co-drink/ppp_fanmingming/main/dist/tv.json'];
 
 const HTTP_URL_RE = /^https?:\/\/\S+$/i;
 const IPV6_LITERAL_RE = /^https?:\/\/\[/i;
@@ -179,6 +184,7 @@ export function emitPPP(channels, opts = {}) {
       description: `上游 fanmingming/live 的 IPv6 直播线路，共 ${items.length} 个频道`,
     },
     categories,
+    mirrors: [...MIRRORS],
     items,
     next: null,
     generatedAt: now.toISOString(),

@@ -24,6 +24,9 @@
       "label": "内蒙频道"
     }
   ],
+  "mirrors": [
+    "https://raw.githubusercontent.com/co-drink/ppp_fanmingming/main/dist/tv.json"
+  ],
   "items": [
     {
       "id": "cctv1",
@@ -2897,5 +2900,5 @@
     }
   ],
   "next": null,
-  "generatedAt": "2026-12-04T06:57:00.162Z"
+  "generatedAt": "2026-12-04T11:40:26.494Z"
 }
